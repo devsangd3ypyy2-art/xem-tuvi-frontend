@@ -1,0 +1,32 @@
+xem-tuvi-project/              <-- THƯ MỤC GỐC CỦA TOÀN BỘ DỰ ÁN
+│
+├── frontend/                  <-- 1. NƠI CHỨA GIAO DIỆN CỦA BẠN (Từ 2 file text/docx)
+│   ├── index.html             # Trang chủ nhập thông tin (cắt từ code cũ)
+│   ├── laso.html              # Trang hiển thị lá số (cắt từ code cũ)
+│   ├── css/
+│   │   └── style.css          # Tất cả các đoạn <style> gom vào đây
+│   ├── js/
+│   │   └── app.js             # Chứa các hàm JavaScript (startBasicLuanGiai, triggerPdfReport...)
+│   └── assets/                # Chứa hình ảnh, icon (nếu có)
+│
+├── backend/                   <-- 2. NƠI XỬ LÝ API, DATABASE VÀ GỌI AI
+│   ├── .env                   # Biến môi trường (DB URL, API Key Gemini, Firebase Admin Key)
+│   ├── package.json           # Quản lý thư viện cho backend (Bun, Elysia, Firebase Admin)
+│   ├── tsconfig.json
+│   └── src/
+│       ├── app.ts             # File chạy server chính (Cổng 3000)
+│       ├── config/            # Cấu hình Database, Firebase, AI
+│       ├── routes/            # Định tuyến API (/api/generate-laso, /api/check-credit)
+│       ├── controllers/       # Tiếp nhận và trả dữ liệu cho frontend
+│       ├── services/          # Chứa logic xử lý: gọi tuvi-neo, gọi AI, xuất PDF, trừ điểm
+│       ├── middlewares/       # Kiểm tra Firebase Token của người dùng
+│       ├── ai-prompts/        # Chứa luật luận giải Tử Vi Nam Phái để nạp cho AI
+│       └── utils/             # Các hàm tiện ích
+│
+└── tuvi-neo/                  <-- 3. LÕI TÍNH TOÁN LÁ SỐ BẠN ĐÃ CÓ (Giữ nguyên không sửa)
+    ├── package.json
+    ├── src/
+    │   ├── index.ts           # Nơi xuất ra hàm generateLaSo
+    │   ├── laso.ts
+    │   └── an-sao.ts
+    └── docs/
